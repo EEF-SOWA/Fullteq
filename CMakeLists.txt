@@ -23,9 +23,9 @@ FetchContent_MakeAvailable(juce)
 
 juce_add_plugin(Fullteq
   VERSION ${PROJECT_VERSION}
-  COMPANY_NAME "EEF LABs"
-  COMPANY_WEBSITE "https://github.com/eefsowa-source/Fullteq"
-  COMPANY_COPYRIGHT "Copyright (C) 2026 EEF LABs"
+  COMPANY_NAME "EON Audio"
+  COMPANY_WEBSITE "https://github.com/EEF-SOWA/Fullteq"
+  COMPANY_COPYRIGHT "Copyright (C) 2026 EON Audio"
   PLUGIN_DESCRIPTION "Passive tube program equalizer"
   BUNDLE_ID com.eeflabs.fullteq
   IS_SYNTH FALSE

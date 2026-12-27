@@ -26,5 +26,5 @@ tested operating system.
 ## License
 
 Fullteq is free software under AGPLv3. The complete source is available at
-<https://github.com/eefsowa-source/Fullteq>. JUCE 8.0.6 is used under AGPLv3.
+<https://github.com/EEF-SOWA/Fullteq>. JUCE 8.0.6 is used under AGPLv3.
 The Jost typeface is used under the SIL Open Font License 1.1.

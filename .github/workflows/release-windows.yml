@@ -1,0 +1,55 @@
+name: Release Windows
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag to upload to (created if missing)
+        required: false
+        default: v0.9.0
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 90
+    env:
+      TAG: ${{ github.event_name == 'push' && github.ref_name || inputs.tag || 'v0.9.0' }}
+      GH_TOKEN: ${{ github.token }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+
+      # JUCE 8.0.6 comes from FetchContent.
+      # No -G: windows-latest now ships Visual Studio 2026, so CMake picks the installed version.
+      # Static MSVC runtime, so users do not need the VC++ redistributable.
+      - name: Configure
+        env:
+          CXXFLAGS: -utf-8
+        run: >
+          cmake -S . -B build -A x64 -DFULLTEQ_INSTALL_PLUGINS=OFF
+          -DCMAKE_MSVC_RUNTIME_LIBRARY=MultiThreaded
+
+      - name: Build
+        run: cmake --build build --config Release --parallel --target Fullteq_VST3 Fullteq_Standalone
+
+      - name: Package
+        run: |
+          stage=Fullteq-Windows-x64
+          mkdir "$stage"
+          cp -R "build/Fullteq_artefacts/Release/VST3/Fullteq.vst3" "build/Fullteq_artefacts/Release/Standalone/Fullteq.exe" "$stage/"
+          cp LICENSE docs/INSTALL.txt "$stage/"
+          7z a -tzip "$stage.zip" "$stage"
+
+      - name: Upload to release
+        run: |
+          # Another job may create the release first; the upload decides the result.
+          gh release view "$TAG" >/dev/null 2>&1 ||
+            gh release create "$TAG" --target "$GITHUB_SHA" --title "Fullteq $TAG" --notes "" || true
+          gh release upload "$TAG" Fullteq-Windows-x64.zip --clobber
