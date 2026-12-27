@@ -1,5 +1,7 @@
 # Fullteq 0.9.0 Beta
 
+**English** | [한국어](README.ko.md)
+
 Fullteq is a passive tube program equalizer for macOS. It models a five-stage
 passive EQ network, a triode-style saturation stage, and a transformer core
 with hysteresis and high-frequency iron loss.
