@@ -24,7 +24,7 @@ if [[ -z "$pluginval_bin" ]]; then
   exit 1
 fi
 "$pluginval_bin" --strictness-level 10 --validate "$build_dir/Fullteq_artefacts/Release/VST3/Fullteq.vst3"
-auval -v aufx Fteq EEFL
+auval -v aufx Fteq EONA
 
 "$build_dir/FullteqTests_artefacts/Release/FullteqTests" --snapshot "$repo/dist/fullteq-ui.png" 1
 
